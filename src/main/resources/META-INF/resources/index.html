@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>League of Legends - 메인 페이지</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/test.js"></script>
+    <script src="js/search.js"></script>
+
+    <script>
+        window.onload = function() {
+            alert("메인 페이지 로딩 완료");
+        }
+</script>
+    <!-- 커스텀 스타일 (LOL 테마 + 챔피언 호버 효과) -->
+    <style>
+        body { background-color: #0a0e17; color: #fff; font-family: 'Arial', sans-serif; }
+        .navbar { background-color: #000; }
+        .hero { background: linear-gradient(to bottom, #1e1e1e, #0a0e17); min-height: 60vh; }
+        .accent-purple { color: #a020f0; }
+        .accent-red { color: #ff0000; }
+        .card { background-color: #1e1e1e; border: none; transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(160, 32, 240, 0.5); }
+        .card-img-top { height: 200px; object-fit: cover; border-radius: 10px 10px 0 0; }
+        .btn-primary { background-color: #a020f0; border: none; }
+        .btn-primary:hover { background-color: #800080; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex"id="searchForm">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"id="searchInput">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+    <!-- 헤더 (Navbar) -->
+    <!-- <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">League of Legends</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">뉴스</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">챔피언</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">다운로드</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">로그인</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav> -->
+
+    <!-- 히어로 배너 (Hero Banner) -->
+    <section class="hero d-flex align-items-center justify-content-center text-center py-5">
+        <div class="container">
+            <h1 class="display-3 fw-bold">League of Legends</h1>
+            <p class="lead">적의 넥서스를 파괴하세요! 5v5 MOBA 전투에서 팀과 함께 승리하세요.</p>
+            <a href="#" class="btn btn-primary btn-lg" onclick="alert('즐거운 플레이 되세요')">무료 플레이</a>
+        </div>
+    </section>
+
+<!-- 챔피언 선택 섹션 (작은 썸네일 PNG로 업데이트!) -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4 accent-purple">챔피언 선택</h2>
+        <p class="text-center mb-5">전투에 뛰어들기, 팀 지원, 또는 그 중간? 당신의 스타일을 선택하세요.</p>
+        <div class="row g-4">
+            <!-- Aatrox -->
+           <div class="col">
+<div class="card bg-dark text-white border-secondary h-100">
+<img src="images/Aatrox.png" class="card-img-top" alt="아트록스">
+<div class="card-body">
+<h5 class="card-title">아트록스 (Aatrox)</h5>
+<p class="card-text small">역할: 전사 / 난이도: 상</p>
+</div>
+<div class="card-footer bg-transparent border-0">
+<button class="btn btn-outline-light w-100"
+data-bs-toggle="modal"
+data-bs-target="#modalAatrox"
+data-champ="Aatrox">
+상세 보기
+<!-- 모달 (iframe으로 Aatrox.html 불러오기) -->
+<div class="modal fade" id="modalAatrox" tabindex="-1" aria-labelledby="modalAatroxLabel" aria-hidden="true">
+<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content bg-dark text-white border-secondary">
+<!-- 헤더 -->
+<div class="modal-header border-secondary">
+<h5 class="modal-title" id="modalAatroxLabel">아트록스 (Aatrox) 상세 정보</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<!-- 바디: iframe으로 내용 채움 -->
+<div class="modal-body p-0" style="height: 65vh; background: #0a0e17;">
+<iframe
+src="modals/Aatrox.html"
+frameborder="0"
+style="width: 100%; height: 100%; border: none;"
+allowfullscreen>
+</iframe>
+</div>
+<!-- 푸터 -->
+<div class="modal-footer border-secondary">
+<button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">닫기</button>
+</div>
+</div>
+</div>
+</div>
+HTML/C
+</button>
+</div>
+</div>
+</div>
+            <!--  <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Aatrox.png" class="card-img-top" alt="Aatrox" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-red">Aatrox (탑)</h5>
+                        <p class="card-text">어둠의 검으로 적을 베세요.</p>
+                    </div>
+                </div>
+            </div> -->
+            <!-- Sylas -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Sylas.png" class="card-img-top" alt="Sylas" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-purple">Sylas (정글/미드)</h5>
+                        <p class="card-text">궁극기를 훔치세요!</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Anivia -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Anivia.png" class="card-img-top" alt="Anivia" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-red">Anivia (미드)</h5>
+                        <p class="card-text">얼음으로 적을 봉인하세요.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Briar -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Briar.png" class="card-img-top" alt="Briar" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-purple">Briar (정글)</h5>
+                        <p class="card-text">광폭한 힘으로 돌진!</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Jax -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Jax.png" class="card-img-top" alt="Jax" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-red">Jax (탑)</h5>
+                        <p class="card-text">대장간의 주인!</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Jinx -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="card text-center h-100">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.24.1/img/champion/Jinx.png" class="card-img-top" alt="Jinx" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title accent-purple">Jinx (원딜)</h5>
+                        <p class="card-text">폭발로 적을 날려버리세요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 뉴스 섹션 (기존 유지) -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4 accent-red">최신 뉴스</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">새로운 챔피언 출시</h5>
+                        <p class="card-text">2026 루나 레벨 이벤트!</p>
+                        <a href="#" class="btn btn-outline-primary">더 보기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">패치 노트</h5>
+                        <p class="card-text">밸런스 업데이트.</p>
+                        <a href="#" class="btn btn-outline-primary">더 보기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+</body>
+</html>
