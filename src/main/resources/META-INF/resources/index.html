@@ -17,6 +17,12 @@
         }
 </script>
     <!-- 커스텀 스타일 (LOL 테마 + 챔피언 호버 효과) -->
+     <link rel ="stylesheet" href=""css/main.css">
+     <script>
+        window.onload = function(){
+            alert("메인 페이지 로딩 완료");
+        }
+     </script>
     <style>
         body { background-color: #0a0e17; color: #fff; font-family: 'Arial', sans-serif; }
         .navbar { background-color: #000; }
@@ -230,6 +236,44 @@ HTML/C
             </div>
         </div>
     </section>
+    <!-- ===== 검색 결과 섹션 (기본 숨김) ===== -->
+<section id="searchResults">
+<!-- 키워드 헤더 -->
+<div class="search-keyword-header">
+<h1 id="searchKeywordDisplay"></h1>
+</div>
+<!-- 본문: 사이드바 + 콘텐츠 -->
+<div class="search-body">
+<div class="container-fluid px-0">
+<div class="row g-0">
+<!-- 왼쪽 카테고리 사이드바 -->
+<div class="col-md-3 col-lg-2 search-sidebar bg-white py-4">
+<div class="px-3 mb-3" style="font-size:0.8rem; color:#999; text-transform:uppercase; letter-spacing:0.1em;">카테고리</div>
+<div class="search-category-item active" onclick="switchCategory('champion', this)">
+챔피언 <span class="count" id="champCount">(0)</span>
+</div>
+<div class="search-category-item" onclick="switchCategory('news', this)">
+뉴스 <span class="count" id="newsCount">(0)</span>
+</div>
+</div>
+<!-- 오른쪽 콘텐츠 -->
+<div class="col-md-9 col-lg-10 search-content-area">
+<!-- 챔피언 결과 -->
+<div id="resultChampion">
+<h5 class="mb-4" style="color:#333;">챔피언</h5>
+<div id="championResultList"></div>
+</div>
+<!-- 뉴스 결과 -->
+<div id="resultNews" style="display:none;">
+<h5 class="mb-4" style="color:#333;">뉴스</h5>
+<div id="newsResultList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
     
     <script src="js/search.js"></script>
 

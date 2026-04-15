@@ -80,4 +80,10 @@ Easily start your REST Web Services
 WebSocket communication channel starter code
 
 [Related guide section...](https://quarkus.io/guides/websockets)
+##6주차 수업 내용
+ 자바스크립트와 HTML과 연동하는 법을 배움
+ 선언하지 않으면 연동이 되지 않음
+ js을 통해서 search.js, test.js, bootstrap.bundle.min.js를 추가했음
+실행할때 오류가 일어나면 그 자리에서 멈춘다는 것을 배움
+개발자 모드에서 확인 법 배움
  
